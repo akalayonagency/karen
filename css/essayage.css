@@ -1,0 +1,132 @@
+/* Essayage de vernis : mise en forme de l'interface construite par js/essayage.js. */
+
+.ess { --ess-fil: var(--prune-2); --ess-haut: calc(100svh - var(--entete) - var(--barre-appel) - 16px); color: var(--texte); font-family: var(--f-texte); }
+.ess *, .ess *::before, .ess *::after { box-sizing: border-box; }
+.ess [hidden] { display: none !important; }
+
+.ess-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Boutons */
+.ess-btn {
+  min-height: 44px; padding: 10px 20px;
+  font: 600 .95rem/1.2 var(--f-texte);
+  color: var(--texte); background: transparent;
+  border: 1px solid #6c4a73; border-radius: 999px;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.ess-btn:hover { border-color: var(--champagne); background: var(--prune); }
+.ess-btn[aria-pressed="true"] { background: var(--champagne); border-color: var(--champagne); color: var(--nuit); }
+.ess-btn-primaire { background: var(--fuchsia); border-color: var(--fuchsia); color: var(--nuit); }
+.ess-btn-primaire:hover { background: var(--fuchsia-clair); border-color: var(--fuchsia-clair); }
+
+/* Accueil */
+.ess-accueil { display: grid; gap: 18px; justify-items: start; max-width: 40rem; padding-bottom: 8px; }
+.ess-accroche { font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.5; }
+.ess-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ess-note { color: var(--texte-doux); font-size: .9rem; }
+.ess-message { padding: 14px 18px; border-left: 3px solid var(--fuchsia); background: var(--prune); line-height: 1.5; max-width: 40rem; }
+
+/* Chargement */
+.ess-chargement { display: grid; gap: 12px; max-width: 28rem; padding-block: 8px; }
+.ess-chargement-texte { line-height: 1.5; }
+.ess-chargement-texte:focus { outline: none; }
+.ess-progress { width: 100%; height: 6px; appearance: none; border: 0; border-radius: 3px; background: var(--prune-2); overflow: hidden; }
+.ess-progress::-webkit-progress-bar { background: var(--prune-2); }
+.ess-progress::-webkit-progress-value { background: var(--fuchsia); }
+.ess-progress::-moz-progress-bar { background: var(--fuchsia); }
+.ess-chargement-pct { color: var(--texte-doux); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+/* Atelier : mobile d'abord */
+.ess-atelier { display: grid; gap: 10px; align-items: start; }
+.ess-scene { display: grid; gap: 8px; min-width: 0; }
+.ess-cadre {
+  position: relative; display: grid; place-items: center;
+  background: #000; border: 1px solid var(--ess-fil); border-radius: 6px; overflow: hidden;
+  height: clamp(180px, 30svh, 360px);
+}
+.ess-canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ess-miroir { transform: scaleX(-1); }
+.ess-video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+.ess-statut {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px;
+  background: rgba(14, 7, 16, .88); border-left: 3px solid var(--champagne);
+  font-size: .9rem; line-height: 1.4; text-align: left;
+}
+.ess-reprise { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); }
+.ess-barre { display: flex; flex-wrap: wrap; gap: 8px; }
+.ess-barre .ess-btn { flex: 1 1 0; padding-inline: 10px; font-size: .88rem; }
+
+/* Réglages */
+.ess-reglages { display: grid; gap: 8px; min-width: 0; }
+.ess-groupe { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ess-groupe legend { padding: 0 0 4px; font: 600 .85rem/1.3 var(--f-texte); color: var(--texte-doux); }
+.ess-nom { color: var(--texte); font-weight: 700; }
+
+/* Touches de vernis */
+.ess-teintes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.ess-teinte { display: block; position: relative; }
+.ess-teinte input {
+  appearance: none; -webkit-appearance: none; display: block; margin: 0; cursor: pointer;
+  width: 100%; height: 44px; min-width: 44px; border: 0; border-radius: 22px 22px 8px 8px / 26px 26px 8px 8px;
+  background:
+    linear-gradient(105deg, rgba(255,255,255,0) 18%, rgba(255,255,255,.42) 28%, rgba(255,255,255,0) 40%),
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.28)),
+    var(--c);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 2px 4px rgba(0,0,0,.45);
+  transition: transform .2s var(--geste), box-shadow .2s;
+}
+.ess-teinte input:hover { transform: translateY(-2px); }
+.ess-teinte input:checked { box-shadow: 0 0 0 2px var(--nuit), 0 0 0 4px var(--champagne), 0 2px 6px rgba(0,0,0,.5); transform: translateY(-2px); }
+.ess-teinte input:focus-visible { outline: 3px solid var(--champagne); outline-offset: 5px; }
+
+/* Finitions et formes : boutons radio en segments */
+.ess-choix { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid #6c4a73; border-radius: 999px; overflow: hidden; }
+.ess-choix-lib { position: relative; display: block; }
+.ess-choix-lib + .ess-choix-lib { border-left: 1px solid #6c4a73; }
+.ess-choix-lib input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ess-choix-lib span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 6px; font: 600 .88rem/1.1 var(--f-texte); text-align: center; transition: background .2s, color .2s; }
+.ess-choix-lib input:hover + span { background: var(--prune); }
+.ess-choix-lib input:checked + span { background: var(--champagne); color: var(--nuit); }
+.ess-choix-lib input:focus-visible + span { outline: 3px solid var(--fuchsia-clair); outline-offset: -5px; }
+
+/* Curseurs */
+.ess-curseurs { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+.ess-curseur { display: grid; gap: 0; white-space: nowrap; font: 600 .85rem/1.2 var(--f-texte); color: var(--texte-doux); min-height: 40px; align-content: center; width: 7.2rem; }
+.ess-curseur output { color: var(--texte); font-weight: 700; }
+.ess-curseurs input[type="range"] {
+  appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer;
+}
+.ess-curseurs input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: #6c4a73; }
+.ess-curseurs input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: #6c4a73; }
+.ess-curseurs input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--champagne); border: 2px solid var(--nuit); box-shadow: 0 0 0 1px var(--champagne); }
+.ess-curseurs input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--champagne); border: 2px solid var(--nuit); box-shadow: 0 0 0 1px var(--champagne); }
+.ess-curseurs input[type="range"]:focus-visible { outline: 3px solid var(--champagne); outline-offset: 0; border-radius: 6px; }
+
+.ess-avis { display: none; color: var(--texte-doux); font-size: .85rem; line-height: 1.5; }
+.ess-appel { display: none; color: var(--fuchsia-clair); font-weight: 700; }
+
+/* Téléphone très court : on libère de la place */
+@media (max-height: 740px) and (max-width: 767px) {
+  .ess-cadre { height: clamp(170px, 32svh, 300px); }
+}
+
+/* Tablette */
+@media (min-width: 600px) {
+  .ess-avis, .ess-appel { display: block; }
+  .ess-cadre { height: clamp(300px, 55svh, 560px); }
+  .ess-teintes { grid-template-columns: repeat(6, 52px); gap: 10px; }
+  .ess-teinte input { height: 52px; border-radius: 26px 26px 9px 9px / 30px 30px 9px 9px; }
+}
+
+/* Ordinateur : image à gauche, réglages à droite */
+@media (min-width: 960px) {
+  .ess-atelier { grid-template-columns: minmax(0, 1.3fr) minmax(300px, 1fr); gap: 40px; }
+  .ess-cadre { height: auto; aspect-ratio: 4 / 3; max-height: min(72svh, 680px); }
+  .ess-reglages { gap: 22px; align-content: start; }
+  .ess-groupe legend { font-size: .95rem; padding-bottom: 10px; }
+  .ess-barre .ess-btn { flex: 0 1 auto; padding-inline: 20px; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ess *, .ess *::before, .ess *::after { transition: none !important; }
+}

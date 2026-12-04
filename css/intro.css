@@ -1,0 +1,109 @@
+/* Intro « paillettes puis pinceau ». Va de pair avec js/intro.js.
+   Classes posées sur <html> :
+   intro-active  script en ligne du <head> : écran couvert dès le premier rendu
+   intro-prise   intro.js a démarré : il garantit la fin, le secours CSS s'arrête
+   intro-prete   première image WebGL dessinée : le canvas remplace le cache CSS
+   intro-sortie  intro passée : fondu court */
+
+html.intro-active {
+  background-color: var(--nuit, #0e0710);
+  scrollbar-gutter: stable;
+  /* Verrou de défilement qui se libère seul si intro.js ne se charge jamais. */
+  animation: pv-intro-verrou 9s step-end;
+}
+
+html.intro-active::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: var(--nuit, #0e0710);
+  animation: pv-intro-secours 0.5s ease 9s forwards;
+}
+
+html.intro-prise {
+  overflow: hidden;
+  animation: none;
+}
+
+html.intro-prise::before {
+  animation: none;
+  transition: opacity 0.26s ease-out;
+}
+
+html.intro-prete::before {
+  display: none;
+}
+
+html.intro-sortie::before {
+  opacity: 0;
+}
+
+@keyframes pv-intro-verrou {
+  from, to { overflow: hidden; }
+}
+
+@keyframes pv-intro-secours {
+  to { opacity: 0; visibility: hidden; }
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483001;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.26s ease-out;
+}
+
+#intro[hidden] {
+  display: none;
+}
+
+html.intro-sortie #intro {
+  opacity: 0;
+}
+
+#intro canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-passer {
+  position: absolute;
+  right: calc(env(safe-area-inset-right, 0px) + 20px);
+  /* Au-dessus de la barre de gestes iOS */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid rgba(201, 204, 214, 0.28);
+  border-radius: 4px;
+  background: rgba(14, 7, 16, 0.82);
+  color: var(--texte, #f6eef4);
+  font: 500 0.875rem/1 var(--f-texte, "Manrope"), system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.3s ease, border-color 0.2s ease;
+}
+
+.intro-passer:hover {
+  border-color: var(--chrome, #c9ccd6);
+}
+
+.intro-passer:focus-visible {
+  outline: 2px solid var(--fuchsia-clair, #ff6bb8);
+  outline-offset: 3px;
+}
+
+/* En fin de passage, le bouton s'efface pour laisser voir le site,
+   mais reste visible s'il a le focus ou s'il est survolé. */
+.intro-passer.est-discret:not(:focus-visible):not(:hover) {
+  opacity: 0;
+}

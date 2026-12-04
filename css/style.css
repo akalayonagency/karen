@@ -1,0 +1,722 @@
+/* Paillettes & Vernis by Karen : feuille principale.
+   Une idée : la bande de vernis. Elle apparaît dans le premier écran,
+   dans les boutons d'appel et dans les cadres de la galerie. */
+
+:root {
+  --nuit: #0E0710;
+  --prune: #1C0D20;
+  --prune-2: #2E1535;
+  --fuchsia: #E0218A;
+  --fuchsia-clair: #FF6BB8;
+  --champagne: #EBD3A7;
+  --chrome: #C9CCD6;
+  --texte: #F6EEF4;
+  --texte-doux: #BFB0C0;
+
+  --f-signature: "Kaushan Script", "Brush Script MT", cursive;
+  --f-titre: "Unbounded", "Arial Black", sans-serif;
+  --f-texte: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --entete: 60px;
+  --barre-appel: calc(64px + env(safe-area-inset-bottom, 0px));
+  --marge: max(clamp(20px, 4.5vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --cote: max(var(--marge), calc((100% - 1400px) / 2));
+  --geste: cubic-bezier(.22, .75, .16, 1);
+}
+
+@media (min-width: 768px) {
+  :root { --barre-appel: 0px; }
+}
+@media (min-width: 960px) {
+  :root { --entete: 76px; }
+}
+
+/* Base ------------------------------------------------------------------ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--nuit);
+  color-scheme: dark;
+  scroll-padding-top: var(--entete);
+  scroll-padding-bottom: var(--barre-appel);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--nuit);
+  color: var(--texte);
+  font: 400 1.0625rem/1.6 var(--f-texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+#site {
+  isolation: isolate;
+  padding-bottom: var(--barre-appel);
+}
+
+h1, h2, h3, p, ul, figure, address { margin: 0; }
+ul { padding: 0; list-style: none; }
+address { font-style: normal; }
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--champagne);
+  outline-offset: 4px;
+}
+main:focus { outline: none; }
+::selection { background: var(--champagne); color: var(--nuit); }
+
+h2 {
+  font: 400 clamp(1.75rem, 4vw, 3.25rem)/1.14 var(--f-titre);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.numero { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.reserve { position: absolute; }
+
+.lecteur {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 12px 20px;
+  background: var(--champagne);
+  color: var(--nuit);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.evitement:focus { transform: none; }
+
+/* En-tête ---------------------------------------------------------------- */
+
+.entete {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: var(--entete);
+  padding-inline: var(--marge);
+  background: var(--nuit);
+}
+
+.entete a, .entete__menu {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.entete__signature {
+  margin-right: auto;
+  font: 400 1.1875rem/1 var(--f-signature);
+  white-space: nowrap;
+}
+
+.entete__tel {
+  color: var(--champagne);
+  font-size: .875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Sur les plus petits écrans, le numéro est juste dessous, dans le premier écran. */
+@media (max-width: 389px) {
+  .entete__tel { display: none; }
+}
+
+.entete__menu {
+  display: none;
+  justify-content: flex-end;
+  min-width: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+
+.nav { flex-basis: 100%; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+@media (max-width: 959px) {
+  .js .entete__menu { display: inline-flex; }
+  .js .nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--entete) - var(--barre-appel));
+    max-height: calc(100dvh - var(--entete) - var(--barre-appel));
+    overflow-y: auto;
+    padding: 12px var(--marge) 28px;
+    border-bottom: 1px solid var(--prune-2);
+    background: var(--nuit);
+  }
+  .js .nav.nav--ouverte { display: block; }
+  .js .nav ul { display: block; }
+  .js .nav li + li { border-top: 1px solid var(--prune-2); }
+  .js .nav a {
+    display: flex;
+    min-height: 64px;
+    font: 400 1.25rem/1.2 var(--f-titre);
+    letter-spacing: -.02em;
+  }
+}
+
+@media (min-width: 960px) {
+  .entete { flex-wrap: nowrap; gap: 36px; }
+  .entete__signature { font-size: 1.625rem; }
+  .entete__tel { order: 2; font-size: 1rem; }
+  .nav { flex-basis: auto; }
+  .nav ul { gap: 32px; flex-wrap: nowrap; }
+  .nav a {
+    font-size: .9375rem;
+    font-weight: 600;
+    background: linear-gradient(var(--fuchsia-clair), var(--fuchsia-clair)) 0 calc(50% + .85em) / 0 2px no-repeat;
+    transition: background-size .35s var(--geste);
+  }
+}
+
+/* Premier écran ---------------------------------------------------------- */
+
+.heros {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100vh - var(--entete));
+  min-height: calc(100svh - var(--entete));
+  padding: 88px var(--cote) 28px;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* La bande sort de l'ombre de l'en-tête */
+.heros::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 120px;
+  background: linear-gradient(var(--nuit), rgba(14, 7, 16, 0));
+  pointer-events: none;
+}
+
+/* La scène fixe la taille du nom ; la bande est placée en em,
+   donc elle traverse toujours les mêmes lettres. */
+.scene {
+  --retrait: .35em;
+  position: relative;
+  font: 400 22vw/.95 var(--f-signature);
+}
+
+.scene__bande {
+  position: absolute;
+  bottom: .72em;
+  left: 2.2em;
+  width: 1.35em;
+  height: auto;
+  animation: passe 1.25s var(--geste) .15s backwards;
+}
+
+/* Après l'intro, la bande est la trace laissée par le pinceau : elle est déjà là. */
+.intro-vue .scene__bande { animation: none; }
+
+@keyframes passe {
+  from { transform: translate3d(0, -110vh, 0); }
+}
+
+.nom {
+  position: relative;
+  font: inherit;
+}
+.nom span { display: block; white-space: nowrap; }
+.nom__2 { margin-left: var(--retrait); }
+.nom__3 {
+  margin-left: 7.5em;
+  padding-top: .12em;
+  color: var(--champagne);
+  font-size: .3em;
+  line-height: 1.15;
+}
+
+.heros__bas {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+.heros__metier {
+  font: 400 clamp(1.125rem, 2vw, 1.75rem)/1.3 var(--f-titre);
+  letter-spacing: -.02em;
+}
+.heros__infos { color: var(--texte-doux); }
+.heros__infos strong { color: var(--champagne); font-weight: 700; }
+
+@media (min-width: 768px) {
+  .heros { padding-bottom: 44px; }
+  .scene {
+    --retrait: .9em;
+    font-size: 16.5vw;
+    font-size: min(16.5vw, max(25svh, 130px));
+  }
+  .scene__bande { left: 2.65em; width: 1.05em; }
+  .nom__3 { margin-left: 9.6em; font-size: .28em; }
+  .heros__bas {
+    grid-template-columns: 1fr auto;
+    gap: 12px 40px;
+    margin-top: 36px;
+  }
+  .heros__metier { align-self: end; }
+  .heros__appel { grid-column: 2; grid-row: 1 / 3; align-self: end; }
+  .heros__infos { display: flex; flex-wrap: wrap; gap: 4px 32px; }
+}
+
+/* Bouton d'appel : la bande couchée --------------------------------------- */
+
+.bouton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 0 20px;
+  min-height: 84px;
+  padding: 14px 44px 14px 24px;
+  overflow: hidden;
+  background: url("../images/laque-couchee.webp") right center / auto 100% no-repeat;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color .3s ease .1s;
+}
+
+/* le passage de pinceau : la même matière, en champagne */
+.bouton::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: inherit;
+  filter: grayscale(1) sepia(.42) brightness(2.1);
+  transform: translateX(-102%);
+  transition: transform .7s var(--geste);
+}
+
+.bouton:focus-visible { color: var(--nuit); }
+.bouton:focus-visible::before { transform: none; }
+.bouton:active { transform: translateY(1px); }
+
+@media (hover: hover) {
+  .bouton:hover { color: var(--nuit); }
+  .bouton:hover::before { transform: none; }
+  .nav a:hover { background-size: 100% 2px; }
+  .lien:hover, .tarifs a:hover { color: var(--champagne); }
+}
+
+@media (min-width: 768px) {
+  .bouton { min-height: 76px; padding-left: 28px; }
+}
+
+.bouton--geant {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: clamp(132px, 19vw, 270px);
+  margin-top: clamp(48px, 7vw, 96px);
+  padding: 24px 9% 24px clamp(20px, 4vw, 60px);
+}
+.bouton--geant > span:first-child { font-size: clamp(1.2rem, 1.9vw, 1.75rem); }
+.bouton--geant .numero {
+  font: 600 clamp(1.35rem, 7vw, 6rem)/1.1 var(--f-titre);
+  letter-spacing: -.04em;
+}
+
+/* Barre d'appel sur téléphone --------------------------------------------- */
+
+.barre {
+  position: fixed;
+  z-index: 40;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  height: var(--barre-appel);
+  padding: 0 16px env(safe-area-inset-bottom, 0px);
+  background: var(--fuchsia);
+  box-shadow: inset 0 2px 0 #FF9ACF, 0 -1px 0 var(--nuit);
+  color: var(--nuit);
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .35s var(--geste), visibility 0s;
+}
+.barre:focus-visible { outline-offset: -6px; outline-color: var(--nuit); }
+.barre--repliee {
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform .35s var(--geste), visibility 0s .35s;
+}
+@media (max-width: 374px) {
+  .barre .numero { display: none; }
+}
+@media (min-width: 768px) {
+  .barre { display: none; }
+}
+
+/* Sections ---------------------------------------------------------------- */
+
+.section { padding: clamp(80px, 11vw, 168px) var(--cote) 0; }
+.section__intro {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+.section__intro h2 { max-width: 15em; }
+.section__intro:has(> h2:only-child) { margin-bottom: clamp(28px, 4vw, 52px); }
+
+/* Essayage au repos : le texte à gauche, les commandes à droite. Dès que
+   l'atelier s'ouvre, il reprend toute la largeur. */
+@media (min-width: 960px) {
+  #essayage:has(.ess-accueil:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 64px;
+    align-items: end;
+  }
+  #essayage:has(.ess-accueil:not([hidden])) .section__intro { margin-bottom: 0; }
+}
+.section__intro p { max-width: 52ch; color: var(--texte-doux); }
+
+/* Prestations */
+
+.prestations { margin-top: clamp(32px, 5vw, 64px); }
+.prestations li {
+  display: grid;
+  gap: 12px;
+  padding-block: clamp(26px, 3.4vw, 52px);
+  border-top: 1px solid var(--prune-2);
+}
+.prestations li:last-child { border-bottom: 1px solid var(--prune-2); }
+.prestations h3 {
+  font: 300 clamp(1.75rem, 4.3vw, 4.25rem)/1.08 var(--f-titre);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.prestations p { max-width: 34ch; color: var(--texte-doux); }
+.tarifs { margin-top: 28px; }
+.tarifs a {
+  display: inline-block;
+  padding-block: 9px;
+  color: var(--fuchsia-clair);
+  font-weight: 700;
+  text-underline-offset: .25em;
+}
+
+@media (min-width: 900px) {
+  .prestations li {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 48px;
+    align-items: last baseline;
+  }
+}
+
+/* Galerie ----------------------------------------------------------------- */
+
+.galerie {
+  --t-fuchsia: brightness(.62);
+  --t-prune: hue-rotate(-32deg) saturate(.62) brightness(.5);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px;
+}
+.galerie + .galerie { margin-top: 12px; }
+.galerie li { grid-column: 1 / -1; min-width: 0; }
+.galerie figure { display: flex; flex-direction: column; height: 100%; }
+/* Par paires : un carré donne la hauteur, le cadre en hauteur s'y aligne. */
+.galerie li:nth-child(1) { --format: 4 / 5; }
+.galerie li:nth-child(2) { --format: auto; grid-column: span 5; }
+.galerie li:nth-child(3) { grid-column: span 7; }
+.galerie li:nth-child(4) { --format: 3 / 2; }
+.galerie li:nth-child(5) { grid-column: span 7; }
+.galerie li:nth-child(6) { --format: auto; grid-column: span 5; }
+
+.cadre {
+  position: relative;
+  flex: 1 0 auto;
+  aspect-ratio: var(--format, 1);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--prune);
+  box-shadow: inset 0 0 0 1px var(--prune-2);
+}
+.cadre__laque {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--l);
+  height: var(--h);
+  background: url("../images/laque.webp") bottom / 100% auto no-repeat;
+  filter: var(--t);
+}
+.cadre p {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  color: var(--texte-doux);
+  font-size: .875rem;
+}
+.cadre img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.cadre > img { opacity: 0; pointer-events: none; }
+.cadre--photo { box-shadow: none; }
+.cadre--photo > .cadre__laque, .cadre--photo > p { display: none; }
+.cadre__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+.galerie figcaption {
+  padding-top: 8px;
+  color: var(--texte-doux);
+  font-size: .9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .galerie {
+    grid-auto-rows: clamp(48px, 6.4vw, 94px);
+    gap: 16px;
+  }
+  .galerie + .galerie { margin-top: 16px; }
+  .cadre { flex: 1; min-height: 0; aspect-ratio: auto; }
+  .galerie li:nth-child(1) { grid-area: 1 / 1 / 7 / 6; }
+  .galerie li:nth-child(2) { grid-area: 1 / 6 / 5 / 10; }
+  .galerie li:nth-child(3) { grid-area: 1 / 10 / 5 / 13; }
+  .galerie li:nth-child(4) { grid-area: 5 / 6 / 9 / 9; }
+  .galerie li:nth-child(5) { grid-area: 5 / 9 / 9 / 13; }
+  .galerie li:nth-child(6) { grid-area: 7 / 1 / 9 / 6; }
+}
+
+/* Les cadres se posent de haut en bas, comme un coup de pinceau.
+   La classe « a-peindre » n'est ajoutée que par le JavaScript. */
+.a-peindre .cadre { clip-path: inset(0 0 100% 0 round 0 0 45% 45%); }
+.peint .cadre { animation: peindre 1s var(--geste) var(--delai, 0s) backwards; }
+@keyframes peindre {
+  from { clip-path: inset(0 0 100% 0 round 0 0 45% 45%); }
+  to { clip-path: inset(0 0 0 0 round 0 0 4px 4px); }
+}
+
+/* Visionneuse */
+
+.visionneuse {
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(12px, env(safe-area-inset-top, 0px)) var(--marge) max(12px, env(safe-area-inset-bottom, 0px));
+  border: 0;
+  background: var(--nuit);
+  color: var(--texte);
+}
+.visionneuse[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.visionneuse::backdrop { background: var(--nuit); }
+.visionneuse__haut, .visionneuse__bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.visionneuse__haut p { color: var(--texte-doux); }
+.visionneuse figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+.visionneuse img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.visionneuse figcaption { text-align: center; overflow-wrap: anywhere; }
+.visionneuse button {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--champagne);
+  font-weight: 700;
+}
+.visionneuse button:focus-visible { outline-offset: 0; }
+.visionneuse-ouverte { overflow: hidden; }
+
+/* Instagram ---------------------------------------------------------------- */
+
+.section--prune {
+  margin-top: clamp(80px, 11vw, 168px);
+  padding-block: clamp(64px, 8vw, 120px);
+  background: var(--prune);
+}
+.section--prune > p { color: var(--texte-doux); }
+.arobase { margin-block: clamp(28px, 4vw, 52px) 20px; }
+.arobase__attente {
+  display: flex;
+  align-items: center;
+  gap: .16em;
+  font: 300 clamp(4rem, 13vw, 11rem)/1.1 var(--f-titre);
+}
+/* le pseudo manquant est un trait de vernis, pas un faux nom */
+.arobase__attente i {
+  position: relative;
+  flex: 0 1 3.3em;
+  height: .6em;
+  background: url("../images/laque-couchee.webp") right center / auto 100% no-repeat;
+  filter: brightness(.62);
+}
+.arobase a {
+  display: inline-block;
+  padding-block: 8px;
+  color: var(--fuchsia-clair);
+  font: 400 clamp(1.5rem, 5.2vw, 4.5rem)/1.15 var(--f-titre);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}
+.publications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.publications li { aspect-ratio: 1; background: var(--prune-2); }
+.publications a { display: block; height: 100%; }
+.publications img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 768px) {
+  .publications { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* Venir au salon ------------------------------------------------------------ */
+
+.venir {
+  display: grid;
+  gap: 48px;
+  margin-top: clamp(32px, 5vw, 64px);
+}
+.venir address {
+  font: 300 clamp(1.3rem, 2.9vw, 2.6rem)/1.35 var(--f-titre);
+  letter-spacing: -.035em;
+}
+.lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 16px;
+  color: var(--fuchsia-clair);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+}
+.horaires {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.horaires th, .horaires td {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--prune-2);
+  font-weight: 500;
+  text-align: left;
+}
+.horaires td { text-align: right; }
+.horaires .ferme { color: var(--texte-doux); }
+.horaires .aujourdhui th, .horaires .aujourdhui td {
+  padding-block: 15px;
+  border-bottom-color: var(--champagne);
+  color: var(--champagne);
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+.horaires small { font-size: .875rem; font-weight: 500; }
+.venir__note { margin-top: 20px; color: var(--texte-doux); }
+
+@media (min-width: 900px) {
+  .venir { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; }
+}
+
+/* Pied de page */
+
+.pied {
+  padding: clamp(72px, 9vw, 128px) var(--cote) 40px;
+  color: var(--texte-doux);
+  font-size: .9375rem;
+}
+.pied__signature {
+  margin-bottom: 6px;
+  color: var(--texte);
+  font: 400 1.5rem/1.3 var(--f-signature);
+}
+
+/* Mouvement ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene__bande, .peint .cadre { animation: none; }
+  .bouton::before, .barre, .barre--repliee, .nav a { transition: none; }
+}
+
+/* Couleurs forcées (contraste élevé de Windows) */
+@media (forced-colors: active) {
+  .bouton, .barre { border: 2px solid LinkText; }
+}

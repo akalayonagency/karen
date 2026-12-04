@@ -1,0 +1,2 @@
+Posez vos photos (.jpg) dans ce dossier, puis écrivez leur nom dans contenu/contenu.js.
+La marche à suivre est dans MODE-D-EMPLOI.md.

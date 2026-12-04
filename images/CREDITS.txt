@@ -1,0 +1,16 @@
+IMAGES DU SITE
+
+pinceau.webp (pinceau de l'introduction)
+  Source   : « Nail Polish on the White Background », photographie n° 12571010
+  Auteur   : Pegah Sharifi (@peg1997)
+  URL      : https://www.pexels.com/photo/nail-polish-on-the-white-background-12571010/
+  Licence  : licence Pexels, https://www.pexels.com/license/
+             Usage commercial et modification autorisés, attribution facultative.
+  Retouches : détourage, redressement, vernis passé au fuchsia du site, contraste et
+              reflets du bouchon renforcés, tige et poils élargis. Aucune marque visible.
+
+laque.webp, laque-couchee.webp (bandes de vernis de la page)
+  Images calculées pour ce site à partir du shader de js/intro.js. Aucun droit tiers.
+
+favicon.svg
+  Dessiné pour ce site.
